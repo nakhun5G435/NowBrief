@@ -10,6 +10,7 @@ import com.kakao.taxi.data.prefs.BriefPreferences
 import com.kakao.taxi.service.NowBriefService
 import com.kakao.taxi.ui.MainViewModel
 import com.kakao.taxi.ui.home.BriefApp
+import com.kakao.taxi.ui.home.applyViewWhenLocked
 import org.koin.android.ext.android.inject
 
 /** The screen the Now Bar capsule opens. */
@@ -23,6 +24,9 @@ class NowBriefActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        // Set before the window is ever shown, so a tap from the lock screen doesn't
+        // demand an unlock first. Doing this later, from a Composable, can be too late.
+        applyViewWhenLocked()
         openedFromNowBar = savedInstanceState?.getBoolean(EXTRA_FROM_NOW_BAR)
             ?: isFromNowBar(intent)
         setContent {

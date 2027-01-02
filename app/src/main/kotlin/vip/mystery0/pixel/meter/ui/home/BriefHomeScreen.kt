@@ -267,6 +267,7 @@ fun BriefHomeScreen(
 
                         // Not while locked, so that whoever holds the phone cannot change it.
                     if (!locked) Column { LockScreenCard(style.isLight) }
+                    if (!locked) Column { PeriodTimesCard(style.isLight) }
 
                     LanguageSwitch()
                         CardOrderEditor(shown, saved.isNotEmpty(), style.isLight, editingCards, { editingCards = it }) {

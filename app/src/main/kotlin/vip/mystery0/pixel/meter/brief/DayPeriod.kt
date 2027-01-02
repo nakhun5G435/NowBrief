@@ -11,15 +11,17 @@ enum class DayPeriod(private val th: String, private val en: String) {
 
 
     companion object {
-        /** @param hour hour of day, 0..23 */
-        fun fromHour(hour: Int): DayPeriod = when (hour) {
-            in 5..11 -> MORNING
-            in 12..16 -> AFTERNOON
-            in 17..20 -> EVENING
-            else -> NIGHT
+        /** Which slot holds [minuteOfDay], using each slot's start time from [PeriodBoundaries]. */
+        fun fromMinuteOfDay(minuteOfDay: Int): DayPeriod {
+            val slots = PeriodBoundaries.ordered()
+            // The slot in effect is the last one whose start has passed, wrapping past midnight.
+            return slots.lastOrNull { it.second <= minuteOfDay }?.first ?: slots.last().first
         }
 
-        fun now(): DayPeriod = fromHour(java.time.LocalTime.now(BANGKOK).hour)
+        /** @param hour hour of day, 0..23 */
+        fun fromHour(hour: Int): DayPeriod = fromMinuteOfDay(hour * 60)
+
+        fun now(): DayPeriod = fromMinuteOfDay(java.time.LocalTime.now(BANGKOK).toSecondOfDay() / 60)
     }
 }
 

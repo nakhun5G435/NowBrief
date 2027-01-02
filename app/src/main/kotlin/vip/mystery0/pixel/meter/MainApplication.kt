@@ -12,6 +12,8 @@ import com.kakao.taxi.service.NowBriefService
 
 class MainApplication : Application() {
     override fun onCreate() {
+        com.kakao.taxi.brief.PeriodBoundaries.load(this)
+
         super.onCreate()
         com.kakao.taxi.brief.Lang.load(this)
 
