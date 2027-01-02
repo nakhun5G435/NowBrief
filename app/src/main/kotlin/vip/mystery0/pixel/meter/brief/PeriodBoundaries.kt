@@ -7,8 +7,6 @@ import android.content.Context
  * ties this to wake-up/bedtime rather than fixed hours, so we let the person set it the same
  * way: each slot's start time, adjustable in the app instead of hard-coded.
  */
-fun formatMinuteOfDay(minuteOfDay: Int): String =
-    "%02d:%02d".format(java.util.Locale.US, minuteOfDay / 60, minuteOfDay % 60)
 
 object PeriodBoundaries {
     @Volatile private var morning = 6 * 60
